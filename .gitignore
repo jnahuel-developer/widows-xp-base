@@ -1,0 +1,12 @@
+# Archivos temporales
+*.log
+.DS_Store
+
+# Si en algún momento se creara storage local, no se versiona
+storage/
+storage2/
+storage3/
+
+# La carpeta compartida se deja versionada sólo con un .gitkeep
+shared/*
+!shared/.gitkeep

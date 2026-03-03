@@ -1,0 +1,51 @@
+services:
+  winxp_seed:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: local/windows-xp-seed:latest
+    container_name: winxp_seed
+
+    environment:
+      # Se selecciona Windows XP
+      VERSION: "xp"
+
+      # Parámetros explícitos (se dejan visibles para futuros ajustes)
+      DISK_SIZE: "64G"
+      RAM_SIZE: "2G"
+      CPU_CORES: "2"
+
+      # Credenciales por defecto (ajustables)
+      USERNAME: "Docker"
+      PASSWORD: "admin"
+
+      # Localización (ajustable)
+      LANGUAGE: "English"
+      REGION: "en-US"
+      KEYBOARD: "en-US"
+
+      # Si el host no tuviera KVM, se podrá setear KVM="N" y comentar /dev/kvm
+      KVM: "N"
+
+    ports:
+      - "8006:8006"
+      - "3389:3389/tcp"
+      - "3389:3389/udp"
+
+    cap_add:
+      - NET_ADMIN
+
+    devices:
+      - /dev/net/tun
+      #- /dev/kvm
+
+    volumes:
+      # Carpeta compartida host<->Windows para pasar archivos si hiciera falta.
+      - ./shared:/shared
+
+      # CRÍTICO: NO se monta /storage aquí.
+      # El objetivo es que el disco/estado de Windows quede “dentro” del contenedor,
+      # para que luego sea capturable por `docker commit`.
+
+    restart: "no"
+    stop_grace_period: 2m
